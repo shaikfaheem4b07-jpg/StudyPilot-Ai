@@ -1,0 +1,22 @@
+name: Unzip backend
+on:
+  workflow_dispatch:
+  push:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip into repo root
+        run: |
+          test -f studypilot-backend-deploy-ready.zip || { echo "zip not found, nothing to do"; exit 0; }
+          unzip -oq studypilot-backend-deploy-ready.zip
+          rm -f studypilot-backend-deploy-ready.zip studypilot-backend.zip
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet && echo "no changes" || { git commit -m "Unzip deploy-ready backend" && git push; }
