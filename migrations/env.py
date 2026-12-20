@@ -7,6 +7,10 @@ from app.models import Base
 
 config = context.config
 url = os.environ.get("DATABASE_URL") or config.get_main_option("sqlalchemy.url") or get_settings().database_url
+for _old in ("postgres://", "postgresql://"):  # hosts hand out these; the app needs the psycopg3 driver
+    if url.startswith(_old):
+        url = "postgresql+psycopg://" + url[len(_old):]
+        break
 target = Base.metadata
 
 
