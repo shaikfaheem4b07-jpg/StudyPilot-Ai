@@ -1,0 +1,15 @@
+# Put this file in the root of your FRONTEND repo (the Netlify site).
+# 1) Replace YOUR-BACKEND-HOST with your deployed API host (no trailing slash).
+# 2) The browser then talks only to your Netlify domain, so the login cookie is first-party.
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-BACKEND-HOST/api/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"

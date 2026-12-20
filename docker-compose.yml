@@ -1,0 +1,8 @@
+# Development database with pgvector.  docker compose up -d db
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: {POSTGRES_USER: studypilot, POSTGRES_PASSWORD: CHANGE_ME, POSTGRES_DB: studypilot}
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes: {pgdata: {}}

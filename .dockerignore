@@ -1,0 +1,8 @@
+.env
+*.db
+storage/
+tests/
+__pycache__/
+.pytest_cache/
+*.md
+docker-compose.yml
